@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { DrillItem } from '../curriculum/types';
 import { gradeItem } from '../curriculum/plan';
+import { explanationSource } from '../lib/exam-session';
 import { hapticSelect, hapticSuccess, hapticWarn } from '../lib/haptics';
+import { useI18n } from '../lib/i18n';
 import { useTheme } from '../theme-context';
 import { Body, Button, Card, Muted } from './ui';
 
@@ -142,12 +144,17 @@ export function PracticeItem({
   );
 }
 
-export function Explain({ text, ok }: { text: string; ok: boolean }) {
+export function Explain({ text, ok, sourceName }: { text: string; ok: boolean; sourceName?: string | null }) {
   const theme = useTheme();
+  const { t } = useI18n();
+  const source = explanationSource(sourceName);
   return (
     <Card style={{ borderColor: ok ? theme.palette.ok : theme.palette.warnText, borderWidth: 1 }}>
       <Body>{ok ? 'Bien vu.' : 'Pas cette fois. L’explication reste là.'}</Body>
       <Muted>{text}</Muted>
+      <Muted>
+        {t('reference')} : {source.known ? source.text : t('sourceCheck')}
+      </Muted>
     </Card>
   );
 }

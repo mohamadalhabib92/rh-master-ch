@@ -35,3 +35,25 @@ Après : l’horloge est `mm:ss`, en titre, et passe à la couleur danger dans l
 Fichiers : `src/app/mock/[id].tsx`, `src/lib/exam-session.ts`.
 
 Tests : `src/lib/exam-session.test.ts` (`formatClock`).
+
+## 2026-12-04
+
+### 1. Séance de 3 heures
+
+Avant : les blancs duraient 12, 15 ou 20 minutes. Le minuteur, la marque et la relecture existaient déjà.
+
+Après : une séance « Entraînement complet — 3 heures » reprend les exercices déjà dans le parcours, avec le même minuteur, la même marque et la même relecture. Les trois blancs courts restent. `saveMock` ajoute seulement une ligne `{ examId, note, at }` comme avant. Aucune clé de `rhmaster:v1` n’est renommée.
+
+Fichiers : `src/lib/full-mock.ts`, `src/curriculum/catalog.ts`, `src/curriculum/validate.ts`, `src/app/mock/[id].tsx`.
+
+Tests : `src/lib/full-mock.test.ts`.
+
+### 2. Source sur chaque explication
+
+Avant : la source était en tête d’exercice ou d’examen. L’explication elle-même n’avait pas toujours de ligne de source.
+
+Après : chaque explication affiche le nom déjà porté par l’exercice, la question ou le blanc. S’il n’y en a pas, la ligne dit « à vérifier ». Aucune source nouvelle n’est inventée. La séance de 3 heures recopie la source de l’exercice d’origine.
+
+Fichiers : `src/components/Practice.tsx`, `src/app/drill/[id].tsx`, `src/app/mock/[id].tsx`, `src/lib/exam-session.ts`.
+
+Tests : `src/lib/full-mock.test.ts`, `src/lib/exam-session.test.ts`.

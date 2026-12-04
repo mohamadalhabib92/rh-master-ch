@@ -5,7 +5,8 @@ import { Explain, PracticeItem } from '../../components/Practice';
 import { Badge, Body, Button, Card, EmptyState, H1, H2, Muted, ProgressBar, Row, Screen } from '../../components/ui';
 import { findCase, findExam } from '../../curriculum/catalog';
 import { swissNote } from '../../curriculum/plan';
-import { formatClock, knownSourceLabel, reviewOrder, type ItemMark } from '../../lib/exam-session';
+import { explanationSource, formatClock, reviewOrder, type ItemMark } from '../../lib/exam-session';
+import { readSourceName } from '../../lib/full-mock';
 import { saveMock } from '../../lib/learn-actions';
 import { useI18n } from '../../lib/i18n';
 import { useTheme } from '../../theme-context';
@@ -48,8 +49,12 @@ export default function MockScreen() {
   const note = swissNote(correct, exam.items.length);
   const clock = formatClock(left);
   const urgent = left > 0 && left < 60;
-  const source = knownSourceLabel(exam.source?.name);
-  const sourceText = source.known ? source.text : t('sourceCheck');
+  const longSitting = exam.format === 'seance-3h';
+  const sourceLabel = (row?: typeof item) => {
+    const named = explanationSource(row ? readSourceName(row) : undefined, longSitting ? undefined : exam.source.name);
+    return named.known ? named.text : t('sourceCheck');
+  };
+  const sourceText = sourceLabel(item);
   const flagged = item ? Boolean(marks[item.id]?.flagged) : false;
   const toggleFlag = () => {
     if (!item) return;
@@ -98,7 +103,7 @@ export default function MockScreen() {
                 <Body>{row.prompt}</Body>
                 <Muted>{row.explain}</Muted>
                 <Muted>
-                  {t('reference')} : {sourceText}
+                  {t('reference')} : {sourceLabel(row)}
                 </Muted>
               </Card>
             );
@@ -122,7 +127,7 @@ export default function MockScreen() {
             }}
           />
           <Button variant={flagged ? 'primary' : 'ghost'} label={flagged ? t('mockUnflag') : t('mockFlag')} onPress={toggleFlag} />
-          {ok !== null ? <Explain text={item.explain} ok={ok} /> : null}
+          {ok !== null ? <Explain text={item.explain} ok={ok} sourceName={longSitting ? readSourceName(item) : readSourceName(item) ?? exam.source.name} /> : null}
           {ok !== null ? (
             <Button
               label={index + 1 >= exam.items.length ? t('mockSubmit') : t('nextQuestion')}

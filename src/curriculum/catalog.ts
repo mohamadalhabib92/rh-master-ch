@@ -1,3 +1,4 @@
+import { buildFullMock } from '../lib/full-mock';
 import { FIGURES } from './figures-data';
 import type { CardItem, CaseStudy, Catalog, Competence, Drill, ExamSim, Lesson, SourceRef } from './types';
 
@@ -292,7 +293,7 @@ export const catalog: Catalog = {
   cards,
   drills,
   cases,
-  exams,
+  exams: [...exams, buildFullMock(drills, DAY)],
 };
 
 export function findCompetence(id: string) {

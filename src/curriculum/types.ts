@@ -82,7 +82,7 @@ export type ExamSim = {
   id: string;
   title: string;
   de: { title: string };
-  format: 'certificat-ecrit' | 'brevet-connaissances' | 'brevet-cas';
+  format: 'certificat-ecrit' | 'brevet-connaissances' | 'brevet-cas' | 'seance-3h';
   minutes: number;
   track: string;
   intro: string;

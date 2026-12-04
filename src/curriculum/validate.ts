@@ -127,8 +127,10 @@ export function validateCatalog(input: unknown): string[] {
   for (const exam of catalog.exams ?? []) {
     const where = `examen ${exam.id}`;
     take(exam.id, where);
-    push(errors, exam.minutes >= 8 && exam.minutes <= 40, `${where}: durée d'entraînement`);
+    const full = exam.minutes === 180 && exam.format === 'seance-3h';
+    push(errors, full || (exam.minutes >= 8 && exam.minutes <= 40), `${where}: durée d'entraînement`);
     push(errors, exam.items.length >= 3, `${where}: questions`);
+    if (full) push(errors, /ne délivre|pas un sujet/i.test(exam.intro), `${where}: séance d'entraînement, pas un titre`);
     exam.items.forEach((item, index) => checkItem(errors, `${where}#${index}`, item));
     if (exam.caseId) push(errors, (catalog.cases ?? []).some((item) => item.id === exam.caseId), `${where}: cas`);
     checkSource(errors, where, exam.source);

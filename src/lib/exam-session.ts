@@ -23,6 +23,13 @@ export function knownSourceLabel(name: string | null | undefined): { known: bool
   return { known: true, text: value };
 }
 
+/** Source déjà écrite dans le contenu. Sinon l’écran affiche « à vérifier ». */
+export function explanationSource(name: string | null | undefined, fallback?: string | null): { known: boolean; text: string } {
+  const own = knownSourceLabel(name);
+  if (own.known) return own;
+  return knownSourceLabel(fallback);
+}
+
 export function lawSourceLabel(
   law: string | undefined,
   dictionary: Record<string, { fr: string } | undefined>,

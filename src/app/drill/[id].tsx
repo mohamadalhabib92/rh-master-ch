@@ -60,7 +60,7 @@ export default function DrillScreen() {
               saveAnswer(`${drill.id}-${item.id}`, drill.competenceId, correct);
             }}
           />
-          {ok !== null ? <Explain text={item.explain} ok={ok} /> : null}
+          {ok !== null ? <Explain text={item.explain} ok={ok} sourceName={drill.source.name} /> : null}
           {ok !== null ? (
             <Button
               label={t('nextQuestion')}
