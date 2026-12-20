@@ -47,8 +47,10 @@ Elle a été reconstruite à partir de la spécification Vibecode « RH Master C
 npm install
 npm run web          # ou: npx expo start
 npm run typecheck    # tsc --noEmit
-npm run export:web   # expo export -p web + manifest/service worker -> dist/
+npm run export:web   # site statique + expo export -p web + manifest/service worker -> dist/
 ```
+
+Le site produit est dans `public/site/` (FR, puis `/site/de/`, `/site/it/`, `/site/en/`). Les pages légales restent à `/privacy/` et `/support/`, avec `/terms/` et les variantes DE/IT/EN. L’app web reste à la racine `/rh-master-ch/`.
 
 Pour régénérer les icônes : `python3 scripts/make-icons.py "#C8102E" "#FFFFFF" "RH" "#FFFFFF"`.
 
@@ -57,7 +59,7 @@ Pour régénérer les icônes : `python3 scripts/make-icons.py "#C8102E" "#FFFFF
 1. Créez un dépôt GitHub nommé **`rh-master-ch`** (`experiments.baseUrl` = `/rh-master-ch`).
 2. Ajoutez le dépôt distant et poussez : `git remote add origin git@github.com:<vous>/rh-master-ch.git && git push -u origin main`.
 3. Dans *Settings → Pages*, choisissez **Source : GitHub Actions**. Le workflow `.github/workflows/pages.yml` construit et déploie l'app.
-4. L'app est alors disponible sur `https://<vous>.github.io/rh-master-ch/`.
+4. L'app est alors disponible sur `https://<vous>.github.io/rh-master-ch/`. Le site produit est sur `https://<vous>.github.io/rh-master-ch/site/`.
 
 ## Phase 2 (optionnelle, non activée)
 

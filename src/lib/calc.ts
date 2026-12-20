@@ -24,7 +24,8 @@ export type RateParam = {
 const OFAS = 'OFAS (sozialversicherungen.admin.ch) et OCAS';
 const OFAS_URL = 'https://www.sozialversicherungen.admin.ch/';
 const CONSULTED = '2026-10-31';
-const UNSOURCED = 'YOUR_RATE_SOURCE';
+/** Taux sans barème fédéral unique : saisie manuelle, jamais une valeur inventée. */
+export const UNSOURCED_RATE = '';
 
 export const RATE_YEAR = 2026 as const;
 
@@ -40,12 +41,12 @@ export const RATE_PARAMS: RateParam[] = [
   { id: 'lpp_entry', year: 2026, value: 22680, unit: 'chf', source: OFAS, sourceUrl: OFAS_URL, consultedAt: CONSULTED, status: 'a_confirmer', kind: 'threshold' },
   { id: 'lpp_coordination', year: 2026, value: 26460, unit: 'chf', source: OFAS, sourceUrl: OFAS_URL, consultedAt: CONSULTED, status: 'a_confirmer', kind: 'threshold' },
   { id: 'lpp_max_salary', year: 2026, value: 90720, unit: 'chf', source: OFAS, sourceUrl: OFAS_URL, consultedAt: CONSULTED, status: 'a_confirmer', kind: 'threshold' },
-  { id: 'aanp', year: 2026, value: null, unit: 'percent', source: UNSOURCED, sourceUrl: UNSOURCED, consultedAt: null, status: 'a_valider', kind: 'manual' },
-  { id: 'lpp_employee', year: 2026, value: null, unit: 'percent', source: UNSOURCED, sourceUrl: UNSOURCED, consultedAt: null, status: 'a_valider', kind: 'manual' },
-  { id: 'laa', year: 2026, value: null, unit: 'percent', source: UNSOURCED, sourceUrl: UNSOURCED, consultedAt: null, status: 'a_valider', kind: 'manual' },
-  { id: 'ijm', year: 2026, value: null, unit: 'percent', source: UNSOURCED, sourceUrl: UNSOURCED, consultedAt: null, status: 'a_valider', kind: 'manual' },
-  { id: 'family_allowance', year: 2026, value: null, unit: 'chf', source: UNSOURCED, sourceUrl: UNSOURCED, consultedAt: null, status: 'a_valider', kind: 'manual' },
-  { id: 'lpp_age', year: 2026, value: null, unit: 'percent', source: UNSOURCED, sourceUrl: UNSOURCED, consultedAt: null, status: 'a_valider', kind: 'manual' },
+  { id: 'aanp', year: 2026, value: null, unit: 'percent', source: UNSOURCED_RATE, sourceUrl: UNSOURCED_RATE, consultedAt: null, status: 'a_valider', kind: 'manual' },
+  { id: 'lpp_employee', year: 2026, value: null, unit: 'percent', source: UNSOURCED_RATE, sourceUrl: UNSOURCED_RATE, consultedAt: null, status: 'a_valider', kind: 'manual' },
+  { id: 'laa', year: 2026, value: null, unit: 'percent', source: UNSOURCED_RATE, sourceUrl: UNSOURCED_RATE, consultedAt: null, status: 'a_valider', kind: 'manual' },
+  { id: 'ijm', year: 2026, value: null, unit: 'percent', source: UNSOURCED_RATE, sourceUrl: UNSOURCED_RATE, consultedAt: null, status: 'a_valider', kind: 'manual' },
+  { id: 'family_allowance', year: 2026, value: null, unit: 'chf', source: UNSOURCED_RATE, sourceUrl: UNSOURCED_RATE, consultedAt: null, status: 'a_valider', kind: 'manual' },
+  { id: 'lpp_age', year: 2026, value: null, unit: 'percent', source: UNSOURCED_RATE, sourceUrl: UNSOURCED_RATE, consultedAt: null, status: 'a_valider', kind: 'manual' },
 ];
 
 export function rateById(id: string): RateParam {

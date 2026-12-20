@@ -39,8 +39,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit
+      - run: node scripts/site.mjs
       - run: npx expo export -p web
       - run: node scripts/pwa.mjs
+      - run: node scripts/check-site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

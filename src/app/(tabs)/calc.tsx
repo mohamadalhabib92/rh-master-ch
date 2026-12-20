@@ -80,7 +80,7 @@ function RateParams() {
             </Row>
             <H3>{formatParam(p, t('rateMissing'))}</H3>
             <Muted>
-              {t('rateSource')} : {p.source}
+              {t('rateSource')} : {p.source || t('rateUnsourced')}
               {p.consultedAt ? ` — ${t('rateConsulted', { d: formatChDate(p.consultedAt) })}` : ` — ${t('rateNoDate')}`}
             </Muted>
             {p.kind === 'employer' ? <Muted>{t('rateEmployerNote')}</Muted> : null}

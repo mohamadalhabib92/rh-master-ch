@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
+import { Linking } from 'react-native';
 import { DisclaimerBanner } from '../../components/Disclaimer';
 import { HealthyBackup } from '../../components/HealthyBackup';
 import { RawBackupNotice } from '../../components/RawBackupNotice';
@@ -8,6 +9,7 @@ import { Badge, Body, Button, Card, Chip, H1, H2, Muted, Row, Screen } from '../
 import { LANGS } from '../../i18n/strings';
 import { aiOptionalServiceDown } from '../../lib/flags';
 import { useI18n } from '../../lib/i18n';
+import { legalPageUrl } from '../../lib/pages';
 import { confirmProgressReset } from '../../lib/reset-progress';
 import { appStore } from '../../lib/store';
 import { FOCUS_CHOICES } from '../../lib/learn-state';
@@ -91,6 +93,12 @@ export default function Settings() {
         <H2>{t('about')}</H2>
         <Muted>{t('aboutText')}</Muted>
         <Button variant="secondary" label={t('disclaimerTitle')} onPress={() => router.push('/disclaimer')} style={{ alignSelf: 'flex-start' }} />
+        <Muted>{t('legalLinks')}</Muted>
+        <Row style={{ flexWrap: 'wrap' }}>
+          <Button variant="ghost" label={t('privacyPolicy')} onPress={() => Linking.openURL(legalPageUrl('privacy', lang)).catch(() => undefined)} />
+          <Button variant="ghost" label={t('supportPage')} onPress={() => Linking.openURL(legalPageUrl('support', lang)).catch(() => undefined)} />
+          <Button variant="ghost" label={t('termsPage')} onPress={() => Linking.openURL(legalPageUrl('terms', lang)).catch(() => undefined)} />
+        </Row>
         <Muted>v1.0.0</Muted>
       </Card>
     </Screen>
