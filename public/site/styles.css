@@ -1,0 +1,121 @@
+/* RH Master CH — site et pages légales. Aucun traceur, aucune police distante. */
+:root {
+  --bg: #e3ebf2;
+  --surface: #fffcf8;
+  --surface-alt: #e8e2d8;
+  --text: #1a1d23;
+  --muted: #3f4852;
+  --border: #cfc6b8;
+  --primary: #8e1528;
+  --primary-soft: #f8e6ea;
+  --accent: #1f4b6e;
+  --ok: #1f7a4d;
+  --focus: #1f4b6e;
+  --max: 72rem;
+  --radius: 1.25rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1016;
+    --surface: #1b232d;
+    --surface-alt: #263140;
+    --text: #f4f0e8;
+    --muted: #c5ced6;
+    --border: #3d4d60;
+    --primary: #ffb3be;
+    --primary-soft: #3a2430;
+    --accent: #9cc4e4;
+    --ok: #8ed4ae;
+    --focus: #9cc4e4;
+  }
+}
+@media (prefers-contrast: more) {
+  :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #000; --border: #000; --primary: #6b0f1d; --accent: #003355; }
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.6rem 0.9rem;
+  z-index: 10;
+}
+.skip:focus { top: 0.75rem; }
+.wrap { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
+.site-header, .site-footer { background: var(--surface); border-bottom: 1px solid var(--border); }
+.site-footer { border-bottom: 0; border-top: 1px solid var(--border); margin-top: 3rem; }
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+}
+.brand { display: flex; align-items: center; gap: 0.7rem; color: var(--text); text-decoration: none; font-weight: 800; }
+.mark {
+  width: 2.4rem; height: 2.4rem; border-radius: 0.7rem;
+  background: #8e1528; color: #fff; display: grid; place-items: center; font-weight: 800;
+}
+.nav, .langs, .footer-links { display: flex; flex-wrap: wrap; gap: 0.45rem 0.9rem; align-items: center; }
+.nav a, .langs a, .footer-links a { min-height: 2.75rem; min-width: 2.75rem; padding: 0 0.2rem; display: inline-flex; align-items: center; justify-content: center; }
+.brand { min-height: 2.75rem; }
+.langs a[aria-current="page"] { font-weight: 800; color: var(--text); text-decoration: none; }
+.hero {
+  margin: 1.5rem 0 2rem;
+  padding: 2rem 1.4rem;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #8e1528, #1f4b6e);
+  color: #fff;
+}
+.hero p { color: #fce3e7; }
+.hero a:not(.btn) { color: #fce3e7; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: 0.4rem 0 0.7rem; }
+.kicker { display: inline-block; background: rgba(255,255,255,0.16); padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.92rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0.55rem 1.1rem; border-radius: 1rem;
+  background: #fff; color: #8e1528; font-weight: 700; text-decoration: none;
+}
+.hero .btn { color: #8e1528; background: #fff; }
+.hero .btn-secondary { background: transparent; color: #fff; }
+.btn-secondary { background: transparent; color: #fff; border: 2px solid #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.1rem; }
+.grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } .grid-3 { grid-template-columns: 1fr 1fr 1fr; } }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.15rem 1.2rem;
+}
+.card h2, .card h3 { margin-top: 0; }
+.muted { color: var(--muted); }
+.note {
+  background: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+  padding: 0.8rem 1rem;
+  border-radius: 0 0.8rem 0.8rem 0;
+}
+section { margin: 2rem 0; }
+h2 { font-size: 1.45rem; }
+ul.clean { padding-left: 1.2rem; }
+.legal { width: min(46rem, calc(100% - 2rem)); margin: 1.5rem auto 3rem; }
+.legal h1 { font-size: 1.8rem; line-height: 1.25; }
+.legal h2 { margin-top: 1.8rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(--border); }
