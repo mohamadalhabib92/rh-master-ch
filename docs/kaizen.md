@@ -57,3 +57,25 @@ Après : chaque explication affiche le nom déjà porté par l’exercice, la qu
 Fichiers : `src/components/Practice.tsx`, `src/app/drill/[id].tsx`, `src/app/mock/[id].tsx`, `src/lib/exam-session.ts`.
 
 Tests : `src/lib/full-mock.test.ts`, `src/lib/exam-session.test.ts`.
+
+## 2026-12-21
+
+### 1. Copie avant restauration, et annulation
+
+Avant : « Restaurer cette sauvegarde » réécrivait `rhmaster:v1` sans garder l’état d’avant. La copie `rhmaster:v1:before-rewrite` restait celle de la première réécriture.
+
+Après : avant cet écrasement, l’état courant est écrit sous `rhmaster:v1:before-restore`, relu, et refusé si l’empreinte SHA-256 ou les comptes ne tiennent pas. Dans ce cas `rhmaster:v1` n’est pas modifié. Réglages affiche « Annuler la dernière restauration » tant que cette copie est valide. L’annulation réécrit la clé principale et garde la copie. Le format `rhmaster:v1` et `before-rewrite` ne changent pas.
+
+Fichiers : `src/lib/persist.ts`, `src/lib/progress-export.ts`, `src/components/HealthyBackup.tsx`, `src/i18n/strings.ts`.
+
+Tests : `src/lib/persist.test.ts`.
+
+### 2. Enregistrement au passage en arrière-plan
+
+Avant : une modification attendait 150 ms. Un passage en arrière-plan ou une fermeture d’onglet pouvait laisser l’écriture tomber. Un échec de `setItem` restait silencieux.
+
+Après : `AppState` (`background`, `inactive`), `pagehide` et `visibilitychange` (onglet caché) vident ce délai. Un échec d’écriture reste affiché et la prochaine tentative réécrit le même état.
+
+Fichiers : `src/lib/persist.ts`, `src/lib/persist-lifecycle.ts`, `src/app/_layout.tsx`, `src/app/(tabs)/settings.tsx`.
+
+Tests : `src/lib/persist.test.ts`, `src/lib/persist-lifecycle.test.ts`.

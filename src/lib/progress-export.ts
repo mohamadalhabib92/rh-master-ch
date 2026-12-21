@@ -5,6 +5,7 @@
 
 export const EXPORT_FORMAT = 'rhmaster-export-v1' as const;
 export const SIDE_KEY_SUFFIX = ':before-rewrite';
+export const BEFORE_RESTORE_SUFFIX = ':before-restore';
 
 export type ProgressCounts = {
   modules: number;
