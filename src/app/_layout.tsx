@@ -1,13 +1,15 @@
 import { Redirect, Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import React from 'react';
-import { Platform } from 'react-native';
+import React, { useEffect } from 'react';
+import { AppState, Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { BootGate } from '../components/BootGate';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { MacBridge } from '../components/MacBridge';
 import { Onboarding } from '../components/Onboarding';
 import { I18nProvider } from '../lib/i18n';
+import { bindPersistLifecycle } from '../lib/persist-lifecycle';
+import { appStore } from '../lib/store';
 import { ThemeProvider, useTheme } from '../theme-context';
 
 function Shell() {
@@ -48,6 +50,16 @@ function Shell() {
 }
 
 export default function RootLayout() {
+  useEffect(
+    () =>
+      bindPersistLifecycle(appStore, {
+        addAppStateListener(cb) {
+          const sub = AppState.addEventListener('change', cb);
+          return () => sub.remove();
+        },
+      }),
+    [],
+  );
   return (
     <SafeAreaProvider>
       <ErrorBoundary>

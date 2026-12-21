@@ -65,6 +65,19 @@ export function HealthyBackup() {
           ) : null}
         </>
       ) : null}
+      {status.beforeRestore ? (
+        <Button
+          label={t('undoLastRestore')}
+          variant="ghost"
+          onPress={() => {
+            void appStore.restoreBeforeRestore().then((result) => {
+              setHint(result === 'restored' ? t('undoLastRestoreDone') : t('backupBad'));
+            });
+          }}
+          style={{ alignSelf: 'flex-start' }}
+        />
+      ) : null}
+      {status.writeFailed ? <Body color={theme.palette.danger}>{t('writeFailed')}</Body> : null}
       <TextInput
         value={paste}
         onChangeText={(value) => {

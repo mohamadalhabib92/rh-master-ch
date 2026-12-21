@@ -18,7 +18,7 @@ export default function Settings() {
   const { t, lang, setLang } = useI18n();
   const theme = useTheme();
   const settings = appStore.useStore().learn.settings;
-  const resetPhase = appStore.useDataStatus().resetPhase;
+  const { resetPhase, writeFailed } = appStore.useDataStatus();
   const [confirm, setConfirm] = useState(false);
   return (
     <Screen>
@@ -41,6 +41,7 @@ export default function Settings() {
         {resetPhase === 'done' ? <Body color={theme.palette.ok}>{t('resetDone')}</Body> : null}
         {resetPhase === 'pending' ? <Body>{t('resetPending')}</Body> : null}
         {resetPhase === 'failed' ? <Body color={theme.palette.danger}>{t('resetFailed')}</Body> : null}
+        {writeFailed ? <Body color={theme.palette.danger}>{t('writeFailed')}</Body> : null}
         {confirm ? (
           <Row style={{ flexWrap: 'wrap' }}>
             <Button

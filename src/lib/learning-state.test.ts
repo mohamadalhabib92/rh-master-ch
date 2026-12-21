@@ -30,11 +30,11 @@ function fakeStorage(initial: string | null) {
   const pending = deferred<string | null>();
   const storage: PersistStorage = {
     getItem(key: string) {
-      if (key.endsWith(':before-rewrite')) return Promise.resolve(side.get(key) ?? null);
+      if (key.endsWith(':before-rewrite') || key.endsWith(':before-restore')) return Promise.resolve(side.get(key) ?? null);
       return pending.promise;
     },
     setItem(key: string, value: string) {
-      if (key.endsWith(':before-rewrite')) side.set(key, value);
+      if (key.endsWith(':before-rewrite') || key.endsWith(':before-restore')) side.set(key, value);
       sets.push(value);
       return Promise.resolve();
     },

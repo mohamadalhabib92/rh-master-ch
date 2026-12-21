@@ -25,6 +25,8 @@ Une confirmation de réinitialisation avant la fin de la lecture ne supprime pas
 
 Avant la première réécriture d'un état sain, une copie est écrite sous `rhmaster:v1:before-rewrite`, relue, et refusée si l'empreinte ou les comptes ne correspondent pas. L'écran n'affiche que l'empreinte et les comptes. Le retour arrière réécrit la clé principale et garde la copie. Une suppression confirmée retire seulement la clé principale.
 
+Avant qu'une restauration vérifiée n'écrase `rhmaster:v1`, l'état courant est écrit sous `rhmaster:v1:before-restore` avec la même vérification SHA-256. Si cette copie ne tient pas, la clé principale n'est pas modifiée. « Annuler la dernière restauration » réécrit la clé principale depuis cette copie et la conserve. Un passage en arrière-plan ou `pagehide` vide le délai d'écriture de 150 ms. Une écriture refusée reste affichée.
+
 ## Vacances
 
 `vacation(4, 12, 50)` renvoie 20 jours : le taux d'activité n'est pas appliqué. Ce n'est pas une règle de temps partiel. Ne pas diviser les jours par deux sans source. Détail dans le backlog du contrat.
